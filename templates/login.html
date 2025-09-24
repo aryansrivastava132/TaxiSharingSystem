@@ -1,0 +1,35 @@
+{% extends 'sitemaster.html' %}
+{% load static %}
+
+{% block content %}
+<section class="login-section">
+    <h2>Login to Your Account</h2>
+    <form method="POST" action="">
+        {% csrf_token %}
+        <label for="username">Username</label>
+        <input type="text" name="username" id="username" required>
+
+        <label for="password">Password</label>
+        <input type="password" name="password" id="password" required>
+
+        <button type="submit">Login</button>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+        {% for message in messages %}
+            <!-- <p class="error">{{ message }}</p> -->
+        {% endfor %}
+    </form>
+    <p>Don't have an account? <a href="{% url 'register' %}">Register</a></p>
+</section>
+{% endblock %}
+            <!-- <p class="error">{{ error }}</p> -->
+    
+    </form>
+    
+</section>
+
+</body>
+</html>
+

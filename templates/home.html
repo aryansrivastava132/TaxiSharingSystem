@@ -1,0 +1,54 @@
+{% extends 'sitemaster.html' %}
+{% load static %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cab Management System</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <script src="{% static 'js/script.js' %}" defer></script>
+</head>
+<body>
+
+<section class="hero">
+    <h1>Smart & Secure Taxi Management for Corporates</h1>
+    <div class="hero-buttons">
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'register' %}">Register</a>
+        <a href="{% url 'dashboard' %}">Explore Modules</a>
+    </div>
+</section>
+
+<section id="modules" class="modules">
+    <h2>Our Modules</h2>
+    <div class="module-grid">
+        <div class="module-card"><a href="{% url 'adm' %}">Admin Panel</a> </div> 
+        <div class="module-card"><a href="{% url 'hr' %}">HR Management </a></div>
+        <div class="module-card"><a href="{% url 'maintain' %}">Vehicle Maintenance</a></div> 
+        <div class="module-card"><a href="{% url 'route' %}">Route & Shift Scheduling</a></div> 
+        <div class="module-card"><a href="{% url 'finance' %}">Finance & Billing </a></div> 
+        <div class="module-card"><a href="{% url 'quality' %}">Quality Feedback</a>
+</div>     </div>
+</section>
+
+<section class="stats">
+    <h2>System Stats</h2>
+    <div class="stats-grid">
+        <div>Total Employees: 120</div>
+        <div>Vehicles: 50</div>
+        <div>Trips Today: 87</div>
+        <div>Feedback Received: 34</div>
+    </div>
+</section>
+
+<section class="testimonials">
+    <h2>Employee Feedback</h2>
+    <div class="testimonial-card">"Great experience!" - Ramesh</div>
+    <div class="testimonial-card">"Very punctual and safe." - Priya</div>
+</section>
+
+</body>
+</html>
+{% endblock %}

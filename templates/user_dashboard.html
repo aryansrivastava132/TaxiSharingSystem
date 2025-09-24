@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ride Search - CorpCab</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+<body>
+
+<header>
+    <div class="logo">Ride Share Hub</div>
+    <nav>
+        <ul id="nav-links">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'about' %}">About</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+            <li><a href="{% url 'logout' %}">Logout</a></li>
+        </ul>
+        <div id="menu-toggle">&#9776;</div>
+    </nav>
+</header>
+
+<main>
+    <section class="dashboard">
+        <h2>Find a Ride</h2>
+        <form method="POST" action="{% url 'search_ride' %}" class="search-form">
+            {% csrf_token %}
+            <label for="source">Source</label>
+            <input type="text" id="source" name="source" placeholder="Enter starting location" required>
+
+            <label for="destination">Destination</label>
+            <input type="text" id="destination" name="destination" placeholder="Enter destination" required>
+
+            <label for="plan">Select Plan</label>
+            <select name="plan" id="plan" required>
+                <option value="" disabled selected>Select a ride plan</option>
+                <option value="regular">Regular</option>
+                <option value="express">Express</option>
+                <option value="pool">Pool</option>
+            </select>
+           
+
+            <button type="submit">Search Ride</button>
+        </form>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2025 Ride Hare Hub | <a href="{% url 'privacy' %}">Privacy Policy</a> | <a href="{% url 'terms' %}">Terms of Use</a></p>
+</footer>
+
+<script src="{% static 'js/script.js' %}" defer></script>
+</body>
+</html>

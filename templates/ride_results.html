@@ -1,0 +1,29 @@
+{% extends 'sitemaster.html' %}
+{% load static %}
+
+{% block content %}
+<section class="search-results">
+    <h2>Ride Search Results</h2>
+    <p>
+        <strong>Source:</strong> {{ source }}<br>
+        <strong>Destination:</strong> {{ destination }}<br>
+        <strong>Plan:</strong> {{ plan }}
+    </p>
+    {% if rides %}
+        <ul>
+            {% for ride in rides %}
+                <li>
+                    Driver: {{ ride.driver_name }}<br>
+                    Time: {{ ride.time }}<br>
+                    Vehicle: {{ ride.vehicle }}<br>
+                    Seats Available: {{ ride.seats }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No rides found for your search.</p>
+    {% endif %}
+    <br>
+    <a href="{% url 'logout' %}" style="width: 20px; height: 20px; border: 2px solid black; color: black; background-color: blue;"> Logout</a>
+</section>
+{% endblock %}
